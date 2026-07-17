@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COPILOTE — Le confort du voyage, pour lui aussi</title>
+<meta name="description" content="COPILOTE : sièges auto, remorques vélo et solutions de voyage premium pour chiens. Le luxe accessible du transport canin, esprit Touquet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brume:#aebfca; --brume-c:#c6d3db; --brume-f:#7d94a3;
+  --creme:#faf7f2; --creme-2:#efe9de; --sable:#e8dfcf;
+  --encre:#2b3a45; --or:#c9a86a; --texte:#4a5760; --ligne:#e3dcd0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--creme);color:var(--texte);font-size:17px;line-height:1.75;font-weight:300}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--encre);font-weight:500}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:11.5px;color:var(--brume-f);font-weight:500}
+.btn{display:inline-block;padding:15px 42px;background:var(--encre);color:var(--creme);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:400;border:1px solid var(--encre);transition:.35s;cursor:pointer;font-family:'Jost',sans-serif}
+.btn:hover{background:transparent;color:var(--encre)}
+.btn.ghost{background:transparent;color:var(--encre)}
+.btn.ghost:hover{background:var(--encre);color:var(--creme)}
+.btn.creme{background:var(--creme);border-color:var(--creme);color:var(--encre)}
+.btn.creme:hover{background:transparent;color:var(--creme)}
+.hr{border:none;border-top:1px solid var(--ligne)}
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(250,247,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--ligne)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.4em;font-size:17px;color:var(--encre)}
+.logo b{color:var(--or);font-weight:500}
+nav ul{display:flex;gap:38px;list-style:none;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+nav ul a{padding-bottom:4px;border-bottom:1px solid transparent;transition:.3s}
+nav ul a:hover{border-color:var(--or);color:var(--encre)}
+.cart-btn{cursor:pointer;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+.cart-count{color:var(--or);margin-left:5px}
+@media(max-width:880px){nav ul{display:none}}
+/* HERO */
+header{min-height:100vh;display:flex;align-items:center;color:var(--encre);background:linear-gradient(168deg,var(--brume-c) 0%,var(--brume) 46%,var(--sable) 100%);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(transparent,var(--creme))}
+header .wrap{padding-top:74px;position:relative;z-index:2;text-align:center}
+header h1{font-size:clamp(46px,6.8vw,92px);line-height:1.06;margin:22px 0 16px}
+header h1 em{font-style:italic;color:#5d7484}
+header .tagline{font-size:clamp(18px,2.2vw,22px);font-family:'Cormorant Garamond',serif;font-style:italic;margin-bottom:42px}
+.hero-line{display:flex;gap:0;justify-content:center;margin-top:64px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5d7484}
+.hero-line span{padding:0 26px}
+.hero-line span+span{border-left:1px solid rgba(93,116,132,.35)}
+@media(max-width:700px){.hero-line{flex-direction:column;gap:10px}.hero-line span+span{border:none}}
+/* SECTIONS */
+section{padding:120px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 72px}
+.sec-head h2{font-size:clamp(30px,4.2vw,46px);margin:14px 0 14px}
+/* PILIERS */
+.piliers{padding-top:100px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr)}
+.pilier{padding:48px 40px;text-align:center;border-left:1px solid var(--ligne)}
+.pilier:first-child{border-left:none}
+.pilier .num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--or)}
+.pilier h3{font-size:27px;margin:10px 0 12px}
+.pilier p{font-size:15.5px}
+@media(max-width:860px){.trio{grid-template-columns:1fr}.pilier{border-left:none;border-top:1px solid var(--ligne)}.pilier:first-child{border-top:none}}
+/* PRODUITS */
+.collection{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:56px 40px}
+.card{background:transparent}
+.card .img{aspect-ratio:1;position:relative;overflow:hidden;background:var(--creme-2)}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:.6s ease}
+.card:hover .img img{transform:scale(1.04)}
+.card .emoji{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:58px}
+.tag{position:absolute;top:14px;left:14px;background:var(--creme);color:var(--encre);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:6px 14px;z-index:2}
+.card .body{padding:20px 4px 0;text-align:center}
+.card h3{font-size:21px;margin-bottom:2px}
+.card .desc{font-size:14px;color:#8a95a0;margin:4px 0 12px;min-height:63px}
+.price{font-family:'Jost',sans-serif;font-size:15.5px;letter-spacing:.08em;color:var(--encre)}
+.price small{color:#a8b0b8;text-decoration:line-through;margin-left:8px;font-size:14px}
+.add{display:inline-block;margin-top:14px;border:none;background:none;color:var(--encre);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding-bottom:4px;border-bottom:1px solid var(--or);transition:.3s;font-family:'Jost',sans-serif}
+.add:hover{color:var(--or)}
+/* CAROUSEL */
+.carousel .arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;background:rgba(250,247,242,.92);color:var(--encre);font-size:17px;cursor:pointer;z-index:3;opacity:0;transition:.3s}
+.card:hover .carousel .arrow{opacity:1}
+.carousel .arrow:hover{background:var(--encre);color:var(--creme)}
+.carousel .prev{left:0}.carousel .next{right:0}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:3}
+.dots span{width:5px;height:5px;border-radius:50%;background:rgba(43,58,69,.25)}
+.dots span.on{background:var(--or)}
+/* PACKAGING */
+.pack{background:linear-gradient(168deg,var(--encre) 0%,#22303a 100%);color:#c9d2d9;text-align:center}
+.pack h2{color:var(--creme)}
+.pack .eyebrow{color:var(--or)}
+.pack>.wrap>p{max-width:600px;margin:0 auto}
+.pack .steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid rgba(201,168,106,.25)}
+.pack .step{padding:40px 34px;border-left:1px solid rgba(201,168,106,.25);font-size:15px}
+.pack .step:first-child{border-left:none}
+.pack .step b{display:block;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--or);margin-bottom:10px;font-weight:500;font-style:italic}
+@media(max-width:860px){.pack .steps{grid-template-columns:1fr}.pack .step{border-left:none;border-top:1px solid rgba(201,168,106,.25)}}
+/* AVION */
+.avion{background:linear-gradient(168deg,var(--sable),var(--brume-c));text-align:center}
+.avion p{max-width:600px;margin:0 auto}
+/* NEWSLETTER */
+.news{text-align:center}
+.news form{display:flex;gap:0;max-width:520px;margin:36px auto 0}
+.news input{flex:1;min-width:0;padding:15px 22px;border:1px solid var(--encre);border-right:none;background:transparent;font-size:15px;font-family:'Jost',sans-serif;color:var(--encre)}
+.news input::placeholder{color:#9aa4ad}
+footer{border-top:1px solid var(--ligne);padding:64px 0;text-align:center;font-size:14px;color:#8a95a0}
+footer .logo{display:block;margin-bottom:14px}
+.note{font-size:12.5px;color:#9aa4ad;margin-top:14px;text-align:center;letter-spacing:.04em}
+/* PANIER */
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;background:var(--creme);z-index:100;box-shadow:-24px 0 60px rgba(43,58,69,.18);transition:right .4s;display:flex;flex-direction:column;border-left:1px solid var(--ligne)}
+.drawer.open{right:0}
+.drawer .dh{padding:24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ligne)}
+.drawer .dh h3{font-size:24px}
+.drawer .items{flex:1;overflow-y:auto;padding:24px}
+.d-item{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--ligne);font-size:15px}
+.d-item button{background:none;border:none;color:#a4685a;cursor:pointer;font-size:13px;letter-spacing:.08em}
+.drawer .foot{padding:24px;border-top:1px solid var(--ligne)}
+.total{display:flex;justify-content:space-between;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--encre);margin-bottom:16px}
+.close-x{cursor:pointer;font-size:20px;background:none;border:none;color:var(--encre)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">COPILOTE<b>.</b></a>
+    <ul>
+      <li><a href="#univers">L'Univers</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#essentiels">Les Essentiels</a></li>
+      <li><a href="#packaging">L'Expérience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="cart-btn" onclick="toggleCart()">Panier <span class="cart-count" id="count">(0)</span></div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow" style="color:#5d7484">En voiture · À vélo · À pied — bientôt en avion</div>
+    <h1>Il ne vous suit pas.<br><em>Il voyage avec vous.</em></h1>
+    <p class="tagline">Le confort du voyage, pensé pour lui, dessiné pour vous.</p>
+    <a href="#collection" class="btn">Découvrir la collection</a>
+    <div class="hero-line">
+      <span>Design esprit Touquet</span>
+      <span>Sécurité testée</span>
+      <span>Packaging signature</span>
+    </div>
+  </div>
+</header>
+
+<section class="piliers" id="univers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">L'Univers</div>
+      <h2>Partout où vous allez,<br>il est bien installé</h2>
+    </div>
+    <div class="trio">
+      <div class="pilier"><div class="num">I.</div><h3>En voiture</h3><p>Sièges rehausseurs matelassés, harnais de sécurité et protections. Il voit la route, vous gardez l'esprit tranquille.</p></div>
+      <div class="pilier"><div class="num">II.</div><h3>À vélo</h3><p>Remorques élégantes jusqu'à trois chiens, suspension et habitacle aéré. La balade en front de mer, enfin ensemble.</p></div>
+      <div class="pilier"><div class="num">III.</div><h3>À pied</h3><p>Chariots tout-terrain, sacs et poussettes pour chiens seniors ou petits gabarits. Aucun trajet n'est trop long.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">La Collection</div>
+      <h2>Le luxe du voyage, à prix juste</h2>
+      <p>Des matières nobles, des finitions soignées — sans les prix des grandes maisons.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="essentiels" style="padding-top:0;background:#fff;border-bottom:1px solid var(--ligne)">
+  <div class="wrap" style="padding-top:100px">
+    <div class="sec-head">
+      <div class="eyebrow">Les Essentiels</div>
+      <h2>L'élégance, jusque dans le détail</h2>
+      <p>Au-delà du voyage : une garde-robe raffinée et des colliers d'exception pour l'accompagner partout, par tous les temps.</p>
+    </div>
+    <div class="grid" id="grid2"></div>
+  </div>
+</section>
+
+<section class="pack" id="packaging">
+  <div class="wrap">
+    <div class="eyebrow">L'Expérience Copilote</div>
+    <h2 style="font-size:clamp(30px,4.2vw,46px);margin:14px 0 20px">Un packaging qu'on a envie de garder</h2>
+    <p>Chaque commande arrive comme un cadeau : boîte rigide bleu brume, papier de soie, ruban signature et carte de bienvenue au nom de votre chien.</p>
+    <div class="steps">
+      <div class="step"><b>I. La boîte</b>Boîte rigide réutilisable, bleu brume mat, monogramme doré embossé.</div>
+      <div class="step"><b>II. Le voile</b>Papier de soie crème, scellé d'un cachet doré.</div>
+      <div class="step"><b>III. La signature</b>Carte personnalisée au nom de votre compagnon, friandise offerte.</div>
+    </div>
+  </div>
+</section>
+
+<section class="avion">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#5d7484">Prochainement</div>
+    <h2 style="font-size:clamp(30px,4.2vw,46px);margin:14px 0 20px">Et bientôt, le ciel.</h2>
+    <p>Nous travaillons sur une nouvelle génération de solutions de voyage aérien pour chiens. Confort, sécurité, dignité — même à 10 000 mètres.</p>
+  </div>
+</section>
+
+<section class="news" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Le Club Copilote</div>
+    <h2 style="font-size:clamp(30px,4.2vw,46px);margin:14px 0 10px">Embarquez avant tout le monde</h2>
+    <p>Lancements, éditions limitées et −10 % sur votre première commande.</p>
+    <form onsubmit="event.preventDefault();this.innerHTML='<p style=\'font-size:18px;font-style:italic;font-family:Cormorant Garamond,serif\'>Bienvenue à bord. Votre code −10 % arrive par e-mail.</p>'">
+      <input type="email" required placeholder="Votre adresse e-mail">
+      <button class="btn" type="submit">Embarquer</button>
+    </form>
+    <p class="note">bonjour@copilote.dog</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">COPILOTE<b>.</b></span>
+    <p>Le confort du voyage canin — voiture, vélo, marche, et bientôt avion.</p>
+    <p style="margin-top:8px">© 2026 Copilote. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer">
+  <div class="dh"><h3>Votre panier</h3><button class="close-x" onclick="toggleCart()">✕</button></div>
+  <div class="items" id="items"><p style="color:#9aa4ad">Votre panier est vide.</p></div>
+  <div class="foot">
+    <div class="total"><span>Total</span><span id="total">0 €</span></div>
+    <a class="btn" style="display:block;text-align:center" id="checkout" href="#">Commander</a>
+    <p class="note">Livraison offerte dès 120 € · Retours 30 jours</p>
+  </div>
+</div>
+
+<script>
+const products=[
+ {n:"Siège Auto Première",d:"Rehausseur matelassé velours, sangle sécurité incluse. Petits et moyens chiens.",p:89,old:0,e:"🚗",tag:"Best-seller",imgs:[
+   "https://s.alicdn.com/@sc04/kf/H0531f3ad472e448d9ca0c9a3ab386f69i.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H6b75a3cd3cf843238259a20c30c9e340y.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hd5b379de5b96453586af54ff543f14302.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hcb83504430694d29b5687acea225035dN.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hd822190bb33c4865ace27f773aef7225v.jpg_960x960q80.jpg"]},
+ {n:"Siège Auto Duo",d:"Version large pour un grand chien ou un duo. Amovible, lavable, laisse de sécurité incluse.",p:119,old:0,e:"🛋️",tag:"Grands gabarits",imgs:[
+   "https://s.alicdn.com/@sc04/kf/H421332cc12304903b233aee82a8a5dbfQ.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H1ef1da295a40494aac8776bd1a4c441bt.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H3178579704f84277b52b82e0e4982eb1p.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H82baeebce2eb4d9ea0427628137a1028L.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H78e082e5bad74689b7b59ea562d56021Z.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hde9bb93af761422f95dfc9913f74aa5dT.jpg_960x960q80.jpg"]},
+ {n:"Remorque Vélo Opale",d:"Remorque vert sauge, habitacle spacieux et aéré. L'élégance jusque sur la piste cyclable.",p:249,old:329,e:"🚲",tag:"Lancement",imgs:[
+   "https://s.alicdn.com/@sc04/kf/H4dc37b78747a425b9cf98c75775de6f83.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H5c4cabb015dd4331ae3e1745b2c6c2a5H.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hb39cd3f822aa4254b990c9a04a2e73e5E.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H440a380e65584a7185c512faff4b6764P.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H95a074eb30644db89cdc4205cfb1989ak.jpg_960x960q80.jpg"]},
+ {n:"Remorque Vélo Grand Large",d:"Jusqu'à 3 chiens (60 kg), 2-en-1 détachable, pliable, étanche.",p:329,old:0,e:"🐕‍🦺",tag:"Nouveau",imgs:[
+   "https://s.alicdn.com/@sc04/kf/He77bcd030634436db1eae44d609ccc33L.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hdfd042c4aa40403ab87fb500953b632f7.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H97a5b600d3cb44f583eda24fe822342b5.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Ha2ee490b15d645d683a1e0c9e03a2054e.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H71754cb3500a4b31b908fb6562fdcbd3R.png_960x960q80.jpg"]},
+ {n:"Chariot Promenade",d:"Poussette-chariot pliable et détachable, pour chiens seniors ou longues balades.",p:159,old:0,e:"🛞",tag:"",imgs:[
+   "https://s.alicdn.com/@sc04/kf/Hc00e02c8c51b425a96a7649f7e5753c7W.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H55031fb8d55f4a6d98d4d8215f33e6cdl.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H8c86bcb860464ca4aa60092d8ed4beaa8.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hf3f3360e9deb4b5d83db8aa77d42a39co.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H6fe51deb5ab34b5a9e0dd89cbde404fcN.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hd2c48c76af8a47ce8cc2687d90f9ae5d0.png_960x960q80.jpg"]},
+ {n:"Harnais Promenade Cognac",d:"Velours côtelé cognac et finitions dorées, laisse assortie. Confort et allure.",p:55,old:0,e:"🎽",tag:"Signature",imgs:[
+   "https://s.alicdn.com/@sc04/kf/Hf21a38bc02474376b2180481a0da60fdI.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H8948f682e22543278030609fe3e2437bM.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/He6d3a17599744bc5aafe2853c98e59cfl.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hc65a3e8e78804cbf902e0c0ccdb773b5t.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H24935ceeaf2146d081633a30766c626aK.png_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Ha112007444e44c68b2783cccfd0de9e7F.png_960x960q80.jpg"]},
+ {n:"Sac Cabine Confort",d:"Sac cabine ivoire matelassé, aéré et structuré. Compatible transports en commun.",p:79,old:0,e:"👜",tag:"",imgs:[
+   "https://s.alicdn.com/@sc04/kf/H2e16a26b82134a8dab00424ed22a3e3bs.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H41da97b8cbfc40b486b875ffe404c986k.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H5510f987a39f4daba1f2debeea2b3799p.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hbe854555e68a41baadc3b0570d9c9c3cC.jpg_960x960q80.jpg"]},
+ {n:"Coussin Voyage Nomade",d:"Lit de voyage luxe transportable, pour voiture, remorque ou hôtel.",p:49,old:0,e:"🌙",tag:"",imgs:[
+   "https://s.alicdn.com/@sc04/kf/Hbc09dc95d9bc43b19427a28953b3c21fh.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H37da7991b8ef47e097484d95dcaf6fd2w.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H7f8e2c3f997a47c5bc6a725bf26ca8fbN.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H19c92112c2634755affe890df45db6bbk.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hc923501409b44b6fbbc2eaa84d81743bS.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H00b926d041634ab6b16e30bc944672e1m.jpg_960x960q80.jpg"]}
+];
+const essentiels=[
+ {n:"Pyjama Soie Nuit",d:"Pyjama satin de soie, coupe ajustée. Pour les soirées fraîches de la Côte d'Opale.",p:59,old:0,e:"🌙",tag:"Nouveau",imgs:[
+   "https://s.alicdn.com/@sc04/kf/H557521dfd5a24f858025a3bd5c857b0fv.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hc3077fc706a24902bf95544eb41d9dafi.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H42ddcee8278547199281412d6d17b45c4.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H51aef8b200e946de9dee57caa0fdba3bV.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H58a87ccd71dc416fbf94071dc1d5fcccc.jpg_960x960q80.jpg"]},
+ {n:"Chaussons Été Protect",d:"Bottines souples anti-chaleur : protègent les coussinets du bitume brûlant.",p:39,old:0,e:"☀️",tag:"",imgs:[
+   "https://s.alicdn.com/@sc04/kf/H4c7bd1e694f54dc7b764bb9e9e18b455J.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H5a25269499cc415e8fec5e42a504b314B.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H8fa63df97ecb49fc9b7e13fa8806a401R.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H208f7bbc02084f459d6626b9bacf3247v.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H8f462622f24c405e8370d4b79a4e8b0as.jpg_960x960q80.jpg"]},
+ {n:"Collier GPS Horizon",d:"Traceur GPS discret intégré à un collier élégant. Suivi en temps réel sur mobile.",p:129,old:0,e:"📍",tag:"Connecté",imgs:[
+   "https://s.alicdn.com/@sc04/kf/H258e6a510ceb4260a2d085a93dfea44aV.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Hae54918f344743edb873dd0c388bdbd5G.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H7796188b997c46539e1895a0b4cf1119N.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H646c072aff6a43c39f5d13341565235fZ.jpg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/H9ab88e393cee465d8bf7e11baad005bfb.jpg_960x960q80.jpg"]},
+ {n:"Collier Grand Soir",d:"Cuir pleine fleur tressé, finitions laiton doré, gravure du nom offerte.",p:95,old:0,e:"✨",tag:"Signature",imgs:[
+   "https://s.alicdn.com/@sc04/kf/S790f668d67c34644b17751c8fa416d65p.jpeg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/S202ac599cdd846c4834f39b84a5a1c94t.jpeg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/S56a67fa365d64616a37975ba470230ffe.jpeg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Se367d42f87d3438ab5d8511643d5e4baC.jpeg_960x960q80.jpg",
+   "https://s.alicdn.com/@sc04/kf/Sc328546f3f324bf793f40ddbec46dfaf6.jpeg_960x960q80.jpg"]}
+];
+let cart=[];
+const lists={p:products,e:essentiels};
+const slide={};
+function renderGrid(key,elId){
+ const el=document.getElementById(elId);
+ lists[key].forEach((pr,i)=>{
+  const id=key+i;
+  let visual;
+  if(pr.imgs){
+   slide[id]=0;
+   visual=`<div class="img carousel">
+    ${pr.tag?`<span class="tag">${pr.tag}</span>`:''}
+    <img id="car-img-${id}" src="${pr.imgs[0]}" alt="${pr.n}" loading="lazy">
+    <button class="arrow prev" onclick="move('${key}',${i},-1)">‹</button>
+    <button class="arrow next" onclick="move('${key}',${i},1)">›</button>
+    <div class="dots" id="dots-${id}">${pr.imgs.map((_,k)=>`<span class="${k===0?'on':''}"></span>`).join('')}</div>
+   </div>`;
+  } else {
+   visual=`<div class="img">${pr.tag?`<span class="tag">${pr.tag}</span>`:''}<div class="emoji">${pr.e}</div></div>`;
+  }
+  el.innerHTML+=`
+  <div class="card">
+  ${visual}<div class="body">
+  <h3>${pr.n}</h3><p class="desc">${pr.d}</p>
+  <span class="price">${pr.p} €${pr.old?`<small>${pr.old} €</small>`:''}</span><br>
+  <button class="add" onclick="add('${key}',${i})">Ajouter au panier</button></div></div>`;});
+}
+renderGrid('p','grid');renderGrid('e','grid2');
+function move(key,i,dir){
+ const pr=lists[key][i],id=key+i;
+ slide[id]=(slide[id]+dir+pr.imgs.length)%pr.imgs.length;
+ document.getElementById('car-img-'+id).src=pr.imgs[slide[id]];
+ [...document.getElementById('dots-'+id).children].forEach((d,k)=>d.className=k===slide[id]?'on':'');
+}
+function add(key,i){cart.push(lists[key][i]);render();document.getElementById('drawer').classList.add('open');}
+function rem(i){cart.splice(i,1);render();}
+function toggleCart(){document.getElementById('drawer').classList.toggle('open');}
+function render(){
+ const it=document.getElementById('items');
+ it.innerHTML=cart.length?cart.map((c,i)=>`<div class="d-item"><span>${c.n} — ${c.p} €</span><button onclick="rem(${i})">Retirer</button></div>`).join(''):'<p style="color:#9aa4ad">Votre panier est vide.</p>';
+ const total=cart.reduce((s,c)=>s+c.p,0);
+ document.getElementById('count').textContent='('+cart.length+')';
+ document.getElementById('total').textContent=total+' €';
+ document.getElementById('checkout').href='mailto:bonjour@copilote.dog?subject=Commande Copilote&body='+encodeURIComponent('Bonjour,\n\nJe souhaite commander :\n'+cart.map(c=>'- '+c.n+' ('+c.p+' €)').join('\n')+'\n\nTotal : '+total+' €\n\nMerci !');
+}
+</script>
+</body>
+</html>
